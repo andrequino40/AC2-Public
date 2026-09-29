@@ -73,7 +73,10 @@ module full_adder_tb;
         basic_functional_testing();
         transition_test(    
             1'b0,1'b0,1'b0,  // from (x,y,c)
-            1'b1,1'b1,1'b1); // to   (x,y,c)
+            1'b0,1'b1,1'b1); // to   (x,y,c)
+        transition_test(    
+            1'b1,1'b0,1'b0,  // from (x,y,c)
+            1'b0,1'b1,1'b0); // to   (x,y,c)
         $finish();
     end
                  
