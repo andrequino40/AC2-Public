@@ -9,38 +9,23 @@ module adder_nbits #(
 );
 
 logic [WIDTH:0] c;
-assign c[0] = 1'b0;
+assign c[0] = c_i;
 
-full_adder adder0(
-    .x_i(x_i[0]),
-    .y_i(y_i[0]),
-    .c_i(c[0]),
-    .s_o(s_o[0]),
-    .c_o(c[1])
-);
-full_adder adder1(
-    .x_i(x_i[1]),
-    .y_i(y_i[1]),
-    .c_i(c[1]),
-    .s_o(s_o[1]),
-    .c_o(c[2])
-);
-full_adder adder2(
-    .x_i(x_i[2]),
-    .y_i(y_i[2]),
-    .c_i(c[2]),
-    .s_o(s_o[2]),
-    .c_o(c[3])
-);
-full_adder adder3(
-    .x_i(x_i[3]),
-    .y_i(y_i[3]),
-    .c_i(c[3]),
-    .s_o(s_o[3]),
-    .c_o(c[4])
-);
+// El bucle for crea 8 circuitos de asignaci´on condicional
+genvar i;
+generate
+    for (i = 0; i < WIDTH; i++) begin
+    full_adder adder0(
+        .x_i(x_i[i]),
+        .y_i(y_i[i]),
+        .c_i(c[i]),
+        .s_o(s_o[i]),
+        .c_o(c[i+1])
+    );
+    end
+endgenerate
 
-assign c_o = c[4];
+assign c_o = c[WIDTH];
 
 // always_comb begin
 //     // suma_interna = {1'b0, x_i} + {1'b0, y_i} + {4'h0, c_i};
