@@ -8,7 +8,7 @@ module adder_4bits (
 
 logic [4:0] suma_interna;
 logic [4:0] c;
-assign c[0] = 1'b0;
+assign c[0] = c_i;
 
 full_adder adder0(
     .x_i(x_i[0]),
