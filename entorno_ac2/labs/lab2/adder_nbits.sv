@@ -1,13 +1,14 @@
-module adder_nbits (
-    input logic [3:0] x_i, // Operando 1
-    input logic [3:0] y_i, // Operando 2
+module adder_nbits #(
+    parameter WIDTH = 4
+) (
+    input logic [WIDTH-1:0] x_i, // Operando 1
+    input logic [WIDTH-1:0] y_i, // Operando 2
     input logic c_i, // Carry entrada
-    output logic [3:0] s_o, // Resultado
+    output logic [WIDTH-1:0] s_o, // Resultado
     output logic c_o // Carry salida
 );
 
-logic [4:0] suma_interna;
-logic [4:0] c;
+logic [WIDTH:0] c;
 assign c[0] = 1'b0;
 
 full_adder adder0(
