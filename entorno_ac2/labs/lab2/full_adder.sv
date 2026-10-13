@@ -1,23 +1,24 @@
+
 module full_adder (
-input logic x_i,
-input logic y_i,
-input logic c_i,
-output logic s_o,
-output logic c_o
+    input logic x_i,
+    input logic y_i,
+    input logic c_i,
+
+    output logic s_o,
+    output logic c_o
 );
+    // Internal variables
+    logic a_int;
+    logic b_int;
+    logic d_int;
 
-// retardos AND = 50 ps; OR = 100 ps; XOR = 100 ps
-// Declaracion de senales intermedias
-logic a, b, d;
+    // Compute internal variables
+    assign #100 a_int = x_i ^ y_i;
+    assign #50 b_int = c_i & a_int;
+    assign #50 d_int = x_i & y_i;
 
-// Arquitectura de un Full Adder
-    //s_o = ((x_i ^ y_i) ^ c_in);
-    assign a = (x_i ^ y_i);
-    assign s_o = (a ^ c_i);
- 
-     //c_o = (x_i & y_i) | (x_i ^ y_i) & c_in);
-    assign d = (x_i & y_i);
-    assign b = c_i & a;
-    assign c_o = b | d;
+    // Compute the result
+    assign #100 s_o = a_int ^ c_i;
+    assign #100 c_o = b_int | d_int;
 
-endmodule
+endmodule;
