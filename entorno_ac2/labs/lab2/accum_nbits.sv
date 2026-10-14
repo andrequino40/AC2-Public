@@ -12,7 +12,7 @@ logic [WIDTH-1:0] sum_a_reg, reg_a_adder;
 logic clk_delayed;
 
 // Retardem el relotge 450 ps per donar temps al sumador a estabilitzar-se
-assign #450 clk_delayed = clk_i;
+assign #100 clk_delayed = clk_i;
 
 adder_nbits #(.WIDTH(WIDTH)) sumador(
     .x_i(x_i),
@@ -30,6 +30,6 @@ register #(.WIDTH(WIDTH)) accumulator(
     .y_o(reg_a_adder)
 );
 
-assign y_o = reg_a_adder;
+assign y_o = sum_a_reg;
 
 endmodule

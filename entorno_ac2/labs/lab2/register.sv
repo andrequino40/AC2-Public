@@ -8,7 +8,7 @@ module register #(
     output logic [WIDTH-1:0] y_o  // Sortida de dada
 );
 
-always_ff @(negedge clk_i or negedge nrst_i) begin
+always_ff @(posedge clk_i, negedge nrst_i) begin
     if (~nrst_i) begin
         y_o <= '0; // <-- Apòstrof recte ASCII '
     end else if (load_i) begin
