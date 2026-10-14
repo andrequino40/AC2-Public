@@ -77,8 +77,8 @@ module tb_adder_nbits;
         // Functionality testing of the 
         basic_functional_testing();
         transition_test(    
-            32'b0000,32'b0000,1'b0,  // from (x,y,c)
-            32'b0010,32'b0001,1'b1); // to   (x,y,c)
+            32'd0,32'd0,1'b0,  // from (x,y,c)
+            32'd49349118,32'd49349123,1'b0); // to   (x,y,c)
         $finish();
     end
                  
