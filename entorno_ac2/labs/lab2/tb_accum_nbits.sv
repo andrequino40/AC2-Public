@@ -6,7 +6,8 @@ module tb_adder_nbits;
     logic [WIDTH-1:0] x, y;
     logic [WIDTH:0] tmp;
     logic clk, rst;
-    integer i;
+    integer i;  
+    integer dni[4] = {4934, 9118, 4759, 5688};
 
     initial begin
         
@@ -40,6 +41,25 @@ module tb_adder_nbits;
         end
     endtask
 
+   task dni_testing();
+        $display(" ------------------------------------------------");
+        $display(" Basic test ");
+        $display(" ------------------------------------------------");
+        clk = 1; rst = 0; x = 0;
+        #500 clk = 0; rst = 1;
+        #500
+        for (i = 0; i < 4; i++) begin
+            clk = 1;
+            x = dni[i][WIDTH-1:0];
+            tmp = tmp + dni[i][WIDTH:0];
+            #500 clk = 0;
+            #500 assert (y[WIDTH-1:0] == tmp[WIDTH-1:0])
+                 $display("(%0d) x=%d -> y=%d\n",$time,x,y);
+                 else $error("ERROR! (%0d) x=%d -> y=%d\n",$time,x,y);
+        end
+    endtask
+
+
     // Main execution flow of the testbench
     initial begin 
         // wavefrom generation
@@ -47,7 +67,7 @@ module tb_adder_nbits;
         $dumpvars();
 
         // Functionality testing of the 
-        basic_functional_testing();
+        dni_testing();
         $finish();
     end
                  
