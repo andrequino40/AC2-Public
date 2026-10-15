@@ -76,6 +76,11 @@ module tb_adder_4bits;
 
         // Functionality testing of the 
         // basic_functional_testing();
+        // test ejercicio 2
+        transition_test(    
+            4'b0000,4'b0000,1'b0,  // from (x,y,c)
+            4'b0000,4'b0010,1'b0); // to   (x,y,c)
+        // test ejercicio 1
         transition_test(    
             4'b0000,4'b0000,1'b0,  // from (x,y,c)
             4'b1110,4'b1000,1'b1); // to   (x,y,c)
