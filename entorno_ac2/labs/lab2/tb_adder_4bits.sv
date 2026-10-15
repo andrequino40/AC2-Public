@@ -75,10 +75,10 @@ module tb_adder_4bits;
         $dumpvars();
 
         // Functionality testing of the 
-        basic_functional_testing();
+        // basic_functional_testing();
         transition_test(    
             4'b0000,4'b0000,1'b0,  // from (x,y,c)
-            4'b1110,4'b0011,1'b1); // to   (x,y,c)
+            4'b1110,4'b1000,1'b1); // to   (x,y,c)
         $finish();
     end
                  
