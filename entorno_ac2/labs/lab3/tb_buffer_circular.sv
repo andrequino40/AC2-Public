@@ -5,7 +5,6 @@ module tb_buffer_circular;
   parameter INDEX_SIZE = $clog2(NUMREG);
   // Signal declaration
   logic clk, rstn;
-  // TODO: ...
   logic insercion, delecion, vacia, llena;
   logic [WIDTH-1:0] dato_esc, dato_lec;
 
@@ -105,7 +104,7 @@ module tb_buffer_circular;
     $display(" Basic test ");
     $display(" ------------------------------------------------");
 
-    // TODO: inserción, deleción, valor de salida correcto
+    // TODO: display outputs, verificar que la mejor forma de crear el parametro dato_test es en el parentestis
     rstn_low(); //incluye tick
     assert_empty();
     // inserta
