@@ -21,11 +21,11 @@ logic permiso_insercion, permiso_delecion;
 logic [INDEX_SIZE:0] num_q;
 
 // Logica de insercion
-assign permiso_insercion = (num_q < /*TODO*/ ) & (/*TODO*/); // Codigo a completar
+assign permiso_insercion = (num_q < NUM ) & (insercion_i); // Codigo a completar
 // L´ogica de delecion
-assign permiso_delecion = (num_q > /*TODO*/ ) & (/*TODO*/); // Codigo a completar
+assign permiso_delecion = (num_q > 0 ) & (delecion_i); // Codigo a completar
 // Logica de Lectura. Solo lee si hay un dato
-assign dato_o = (vacia_o) ? 'h0 : registers_q[/*TODO*/]; // Codigo a completar
+assign dato_o = (vacia_o) ? 'h0 : registers_q[cabeza_q]; // Codigo a completar
 
 // Logica de Escritura.
 always_ff @(posedge clk_i, negedge rstn_i) begin
@@ -34,7 +34,7 @@ always_ff @(posedge clk_i, negedge rstn_i) begin
       registers_q[i] <= 'h0;
     end
   end else if (permiso_insercion) begin
-    registers_q[/*TODO*/] <= /*TODO*/; // Codigo a completar
+    registers_q[cola_q] <= dato_i; // Codigo a completar
   end
 end
 
@@ -45,9 +45,10 @@ always_ff @(posedge clk_i, negedge rstn_i) begin
     cola_q <= 'h0;
     num_q <= 'h0;
   end else begin
-    cabeza_q <= cabeza_q + /*TODO*/; // Codigo a completar
-    cola_q <= cola_q + /*TODO*/; // Codigo a completar
-    num_q <= num_q + /*TODO*/ - /*TODO*/; // Codigo a completar
+    // Concatena INDEX_SIZE -1 bits a 0 con la señal correspondiente para hacer la suma
+    cabeza_q <= cabeza_q + {{(INDEX_SIZE-1){1'b0}}, permiso_delecion}; // Codigo a completar
+    cola_q   <= cola_q   + {{(INDEX_SIZE-1){1'b0}}, permiso_insercion}; // Codigo a completar
+    num_q <= num_q + {{(INDEX_SIZE-1){1'b0}}, permiso_insercion - permiso_delecion}; // Codigo a completar
   end
 end
 
