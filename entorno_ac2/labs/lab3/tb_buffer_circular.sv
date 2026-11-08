@@ -46,12 +46,15 @@ module tb_buffer_circular;
   task push_elem(
     logic [WIDTH-1:0] push_data
   );
-    // TODO: ...
+    dato_esc = push_data;
+    insercion = '1;
+    tick_clk();
   endtask
 
-  // pop data from the buffer
+  // pop data from the buffer>
   task pop_elem();
-    // TODO: ...
+    delecion = '1;
+    tick_clk();
   endtask
 
   // push and pop at the same cycle from the buffer
@@ -66,47 +69,60 @@ module tb_buffer_circular;
   // -------------------------------------
   // assert the buffer is empty
   task assert_empty();
-    // TODO: ...
+    assert(vacia);
   endtask
 
   // assert the buffer is full
   task assert_full();
-    //TODO: ...
+    assert(llena);
   endtask
 
   // assert the buffer is not full
   task assert_not_full();
-    //TODO: ...
+    assert(~llena);
   endtask
 
   // assert the buffer is not empty
   task assert_not_empty();
-    //TODO: ...
+    assert(~vacia);
   endtask
 
   // assert the output data is the expected one
   task assert_data(
     logic [WIDTH-1:0] expected_data
   );
-    //TODO: ...
+    assert(dato_lec == expected_data);
   endtask
 
   // -------------------------------------
   // Tests
   // -------------------------------------
   // Basic test
-  task basic_functional_testing();
+  task basic_functional_testing(
+    logic [WIDTH-1:0] dato_test = {(WIDTH){1'b1}}
+  );
     $display(" ------------------------------------------------");
     $display(" Basic test ");
     $display(" ------------------------------------------------");
 
-    // TODO: ...
+    // TODO: inserción, deleción, valor de salida correcto
+    rstn_low(); //incluye tick
+    assert_empty();
+    // inserta
     
+    push_elem(dato_test);
+    //tick_clk();
+    assert_not_empty();
+
+    // elimina, lee
+    pop_elem();
+    assert_data(dato_test);
+
   endtask
 
   // Tests for corner cases
 
-  // TODO: ...
+  // TODO:  Inserción y eliminación simultaneas, eliminar buffer vacio, escribir buffer lleno
 
   // Main execution flow of the testbench
   initial begin 
