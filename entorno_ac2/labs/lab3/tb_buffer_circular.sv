@@ -129,10 +129,12 @@ module tb_buffer_circular;
     push_elem(UNOS);
     //tick_clk();
     assert_not_empty();
+    assert_data(UNOS);
 
     // elimina, lee
     pop_elem();
-    assert_data(UNOS);
+    assert_data(ZEROS);
+    assert_empty();
 
   endtask
 
