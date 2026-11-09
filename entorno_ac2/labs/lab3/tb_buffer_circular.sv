@@ -49,13 +49,17 @@ module tb_buffer_circular;
   );
     dato_esc = push_data;
     insercion = '1;
+    delecion = '0;
     tick_clk();
+    insercion = '0;
   endtask
 
   // pop data from the buffer>
   task pop_elem();
     delecion = '1;
+    insercion = '0;
     tick_clk();
+    delecion = '0;
   endtask
 
   // push and pop at the same cycle from the buffer
