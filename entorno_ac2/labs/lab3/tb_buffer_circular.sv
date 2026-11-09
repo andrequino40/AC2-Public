@@ -68,29 +68,41 @@ module tb_buffer_circular;
   // -------------------------------------
   // assert the buffer is empty
   task assert_empty();
-    assert(vacia);
+    assert(vacia)
+    $display("(%0d) Cola vacia",$time);             
+    else $error("ERROR!(%0d) Cola no vacia\n",$time);
   endtask
 
   // assert the buffer is full
   task assert_full();
-    assert(llena);
+    assert(llena)
+    $display("(%0d) Cola llena",$time);             
+    else $error("ERROR!(%0d) Cola no llena\n",$time);
   endtask
 
   // assert the buffer is not full
   task assert_not_full();
-    assert(~llena);
+    assert(~llena)
+    $display("(%0d) Cola no llena",$time);             
+    else $error("ERROR!(%0d) Cola llena\n",$time);
+
   endtask
 
   // assert the buffer is not empty
   task assert_not_empty();
-    assert(~vacia);
+    assert(~vacia)
+    $display("(%0d) Cola no vacia",$time);             
+    else $error("ERROR!(%0d) Cola vacia\n",$time);
+
   endtask
 
   // assert the output data is the expected one
   task assert_data(
     logic [WIDTH-1:0] expected_data
   );
-    assert(dato_lec == expected_data);
+    assert(dato_lec == expected_data)
+    $display("(%0d) Dato es el esperado: 0x%h ",$time, expected_data);             
+    else $error("ERROR!(%0d) Dato no es el esperado. Leido: 0x%h, esperado 0x%h \n",$time, dato_lec, expected_data);
   endtask
 
   // -------------------------------------
@@ -104,7 +116,7 @@ module tb_buffer_circular;
     $display(" Basic test ");
     $display(" ------------------------------------------------");
 
-    // TODO: display outputs, verificar que la mejor forma de crear el parametro dato_test es en el parentestis
+    // TODO: verificar que la mejor forma de crear el parametro dato_test es en el parentestis
     rstn_low(); //incluye tick
     assert_empty();
     // inserta
