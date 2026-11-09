@@ -66,7 +66,12 @@ module tb_buffer_circular;
   task push_pop_elem(
     logic [WIDTH-1:0] push_data
   );
-    // TODO: ...
+    dato_esc = push_data;
+    insercion = '1;
+    delecion = '1;
+    tick_clk();
+    insercion = '0;
+    delecion = '0;
   endtask
 
   // -------------------------------------

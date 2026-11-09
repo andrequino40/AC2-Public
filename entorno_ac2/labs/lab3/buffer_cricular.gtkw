@@ -1,31 +1,43 @@
 [*]
 [*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
-[*] Sun Nov  8 18:47:09 2026
+[*] Mon Nov  9 19:58:18 2026
 [*]
 [dumpfile] "/home/ubuntu/labs/lab3/waveform_buffer_circular.vcd"
-[dumpfile_mtime] "Sun Nov  8 18:39:49 2026"
-[dumpfile_size] 3079
+[dumpfile_mtime] "Mon Nov  9 19:52:45 2026"
+[dumpfile_size] 3232
 [savefile] "/home/ubuntu/labs/lab3/buffer_cricular.gtkw"
 [timestart] 0
 [size] 1000 600
 [pos] -1 -1
-*-11.000000 240 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-11.000000 470 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] TOP.
 [treeopen] TOP.tb_buffer_circular.
+[treeopen] TOP.tb_buffer_circular.buffer.
 [sst_width] 297
-[signals_width] 142
+[signals_width] 166
 [sst_expanded] 1
 [sst_vpaned_height] 157
-@28
-TOP.tb_buffer_circular.rstn
-TOP.tb_buffer_circular.clk
 @22
-TOP.tb_buffer_circular.dato_esc[31:0]
-TOP.tb_buffer_circular.dato_lec[31:0]
+TOP.tb_buffer_circular.buffer.INDEX_SIZE[31:0]
+TOP.tb_buffer_circular.buffer.NUM[31:0]
+TOP.tb_buffer_circular.buffer.WIDTH[31:0]
+TOP.tb_buffer_circular.buffer.cabeza_q[3:0]
 @28
-TOP.tb_buffer_circular.delecion
-TOP.tb_buffer_circular.insercion
-TOP.tb_buffer_circular.llena
-TOP.tb_buffer_circular.vacia
+TOP.tb_buffer_circular.buffer.clk_i
+@22
+TOP.tb_buffer_circular.buffer.cola_q[3:0]
+TOP.tb_buffer_circular.buffer.dato_i[31:0]
+TOP.tb_buffer_circular.buffer.dato_o[31:0]
+@28
+TOP.tb_buffer_circular.buffer.delecion_i
+TOP.tb_buffer_circular.buffer.insercion_i
+TOP.tb_buffer_circular.buffer.llena_o
+@22
+TOP.tb_buffer_circular.buffer.num_q[4:0]
+@28
+TOP.tb_buffer_circular.buffer.permiso_delecion
+TOP.tb_buffer_circular.buffer.permiso_insercion
+TOP.tb_buffer_circular.buffer.rstn_i
+TOP.tb_buffer_circular.buffer.vacia_o
 [pattern_trace] 1
 [pattern_trace] 0
