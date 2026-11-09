@@ -121,7 +121,6 @@ module tb_buffer_circular;
     $display(" Basic test ");
     $display(" ------------------------------------------------");
 
-    // TODO: verificar que la mejor forma de crear el parametro dato_test es en el parentestis
     rstn_low(); //incluye tick
     assert_empty();
     // inserta
@@ -141,7 +140,13 @@ module tb_buffer_circular;
   // Tests for corner cases
 
   // TODO:  Inserción y eliminación simultaneas, eliminar buffer vacio, escribir buffer lleno
+  task corner_case_testing(); 
 
+    $display(" ------------------------------------------------");
+    $display(" Corner case test ");
+    $display(" ------------------------------------------------");
+
+  endtask
   // Main execution flow of the testbench
   initial begin 
     // wavefrom generation
@@ -152,7 +157,7 @@ module tb_buffer_circular;
     basic_functional_testing();
     
     // Corner cases testing
-    // TODO: ...
+    corner_case_testing();
     
     $finish();
   end
