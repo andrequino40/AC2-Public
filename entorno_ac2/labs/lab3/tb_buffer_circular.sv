@@ -3,6 +3,8 @@ module tb_buffer_circular;
   parameter WIDTH = 32;
   parameter NUMREG = 16;
   parameter INDEX_SIZE = $clog2(NUMREG);
+  localparam logic [WIDTH-1:0] UNOS = '1;
+  localparam logic [WIDTH-1:0] ZEROS = '0;
   // Signal declaration
   logic clk, rstn;
   logic insercion, delecion, vacia, llena;
@@ -110,7 +112,6 @@ module tb_buffer_circular;
   // -------------------------------------
   // Basic test
   task basic_functional_testing(
-    logic [WIDTH-1:0] dato_test = {(WIDTH){1'b1}}
   );
     $display(" ------------------------------------------------");
     $display(" Basic test ");
@@ -121,13 +122,13 @@ module tb_buffer_circular;
     assert_empty();
     // inserta
     
-    push_elem(dato_test);
+    push_elem(UNOS);
     //tick_clk();
     assert_not_empty();
 
     // elimina, lee
     pop_elem();
-    assert_data(dato_test);
+    assert_data(UNOS);
 
   endtask
 
