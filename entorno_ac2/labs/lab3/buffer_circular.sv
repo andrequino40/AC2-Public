@@ -45,10 +45,10 @@ always_ff @(posedge clk_i, negedge rstn_i) begin
     cola_q <= 'h0;
     num_q <= 'h0;
   end else begin
-    // Concatena INDEX_SIZE -1 bits a 0 con la señal correspondiente para hacer la suma
-    cabeza_q <= cabeza_q + {{(INDEX_SIZE-1){1'b0}}, permiso_delecion}; // Codigo a completar
-    cola_q   <= cola_q   + {{(INDEX_SIZE-1){1'b0}}, permiso_insercion}; // Codigo a completar
-    num_q <= num_q + {{(INDEX_SIZE-1){1'b0}}, permiso_insercion - permiso_delecion}; // Codigo a completar
+    // Castea las señales permiso_delecion/inserción para convertirlas en una señal de  bits del tamaño necesario (INDEX_SIZE o INDEX_SIZE + 1)
+    cabeza_q <= cabeza_q + (INDEX_SIZE)'(permiso_delecion); // Codigo a completar
+    cola_q   <= cola_q   + (INDEX_SIZE)'(permiso_insercion); // Codigo a completar
+    num_q <= num_q + (INDEX_SIZE+1)'(permiso_insercion) - (INDEX_SIZE+1)'(permiso_delecion); // Codigo a completar
   end
 end
 
