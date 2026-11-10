@@ -174,6 +174,16 @@ module tb_buffer_circular;
     assert_empty();
 
     // TODO Push y pop despues de pop en buffer vacio"
+    $display("Pop en buffer lleno");
+    rstn_low();
+    for (i = 0; i < (NUMREG); ++i)
+    begin
+      push_elem(UNOINI+i);
+    end
+    assert_full();
+    push_elem(UNOS);
+    assert_data(UNOINI);
+
   endtask
 
   // Main execution flow of the testbench
