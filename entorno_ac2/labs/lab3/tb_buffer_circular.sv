@@ -168,6 +168,7 @@ module tb_buffer_circular;
     $display(" ------------------------------------------------");
 
     $display("Pop en buffer vacio");
+    // No ocurre el pop, buffer en mismo estado
     rstn_low();
     assert_empty();
     pop_elem();
@@ -175,7 +176,9 @@ module tb_buffer_circular;
     assert_empty();
 
     // TODO Push y pop despues de pop en buffer vacio"
-    $display("Pop en buffer lleno");
+    
+    $display("Push en buffer lleno");
+    // No ocurre el push, el dato de la cabeza es el que era originalmente en el primer push
     rstn_low();
     for (i = 0; i < (NUMREG); ++i)
     begin
@@ -186,6 +189,7 @@ module tb_buffer_circular;
     assert_data(UNOINI);
 
     $display("Push y pop simultaneos buffer con elementos");
+    // Pop aceptado, push aceptado, la cabeza se actualiza a la posición del siguiente elemento (recien añadido)
     rstn_low();
     push_elem(UNOS);
     push_pop_elem(UNOINI);
@@ -194,6 +198,7 @@ module tb_buffer_circular;
     assert_empty();
 
     $display("Push y pop simultaneos buffer sin elementos");
+    // Pop rechazado, push aceptado
     rstn_low();
     push_pop_elem(UNOINI);
     assert_data(UNOINI);
