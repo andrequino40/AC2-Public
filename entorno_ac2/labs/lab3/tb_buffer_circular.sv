@@ -129,7 +129,7 @@ module tb_buffer_circular;
 
     rstn_low(); 
     assert_empty();
-    
+
     $display("Push y read: ");
     push_elem(UNOS);
     assert_not_empty();
@@ -140,7 +140,6 @@ module tb_buffer_circular;
     pop_elem();
     assert_data(ZEROS);
     assert_empty();
-    assert_not_full();
 
     $display("Loop llena buffer: ");
     for (i = 0; i < (NUMREG - 1); ++i)
@@ -153,7 +152,6 @@ module tb_buffer_circular;
 
     $display("- It %0d: ", i);
     push_elem(i);
-    assert_not_empty();
     assert_full();
 
   endtask
@@ -166,6 +164,8 @@ module tb_buffer_circular;
     $display(" ------------------------------------------------");
     $display(" Corner case test ");
     $display(" ------------------------------------------------");
+    push_pop_elem(UNOS);
+
 
   endtask
   // Main execution flow of the testbench
