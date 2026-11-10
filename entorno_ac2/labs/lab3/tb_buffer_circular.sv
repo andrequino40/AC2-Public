@@ -176,7 +176,7 @@ module tb_buffer_circular;
     assert_empty();
 
     // TODO Push y pop despues de pop en buffer vacio"
-    
+
     $display("Push en buffer lleno");
     // No ocurre el push, el dato de la cabeza es el que era originalmente en el primer push
     rstn_low();
@@ -187,7 +187,8 @@ module tb_buffer_circular;
     assert_full();
     push_elem(UNOS);
     assert_data(UNOINI);
-
+    // TODO Eliminar exactamente NUMREG elementos
+    
     $display("Push y pop simultaneos buffer con elementos");
     // Pop aceptado, push aceptado, la cabeza se actualiza a la posición del siguiente elemento (recien añadido)
     rstn_low();
@@ -203,6 +204,7 @@ module tb_buffer_circular;
     push_pop_elem(UNOINI);
     assert_data(UNOINI);
     assert_not_empty();
+    // TODO: eliminar exactamente un elemento
   endtask
 
   // Main execution flow of the testbench
