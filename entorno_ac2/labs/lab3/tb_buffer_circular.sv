@@ -9,6 +9,7 @@ module tb_buffer_circular;
   logic clk, rstn;
   logic insercion, delecion, vacia, llena;
   logic [WIDTH-1:0] dato_esc, dato_lec;
+  integer i;
 
 /*   initial begin
     // Initial state of the signals
@@ -126,19 +127,34 @@ module tb_buffer_circular;
     $display(" Basic test ");
     $display(" ------------------------------------------------");
 
-    rstn_low(); //incluye tick
+    rstn_low(); 
     assert_empty();
-    // inserta
     
+    $display("Push y read: ");
     push_elem(UNOS);
-    //tick_clk();
     assert_not_empty();
+    assert_not_full();
     assert_data(UNOS);
 
-    // elimina, lee
+    $display("Pop y read: ");
     pop_elem();
     assert_data(ZEROS);
     assert_empty();
+    assert_not_full();
+
+    $display("Loop llena buffer: ");
+    for (i = 0; i < (NUMREG - 1); ++i)
+    begin
+    $display("- It %0d: ", i);
+      push_elem(i);
+      assert_not_empty();
+      assert_not_full();
+    end
+
+    $display("- It %0d: ", i);
+    push_elem(i);
+    assert_not_empty();
+    assert_full();
 
   endtask
 
