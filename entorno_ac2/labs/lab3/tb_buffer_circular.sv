@@ -5,6 +5,7 @@ module tb_buffer_circular;
   parameter INDEX_SIZE = $clog2(NUMREG);
   localparam logic [WIDTH-1:0] UNOS = '1;
   localparam logic [WIDTH-1:0] ZEROS = '0;
+  localparam logic [WIDTH-1:0] UNOINI = '1 << (WIDTH-1);
   // Signal declaration
   logic clk, rstn;
   logic insercion, delecion, vacia, llena;
@@ -191,6 +192,12 @@ module tb_buffer_circular;
     assert_data(UNOINI);
     pop_elem();
     assert_empty();
+
+    $display("Push y pop simultaneos buffer sin elementos");
+    rstn_low();
+    push_pop_elem(UNOINI);
+    assert_data(UNOINI);
+    assert_not_empty();
   endtask
 
   // Main execution flow of the testbench
