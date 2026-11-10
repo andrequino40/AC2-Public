@@ -141,6 +141,7 @@ module tb_buffer_circular;
     assert_data(ZEROS);
     assert_empty();
 
+    rstn_low();
     $display("Loop llena buffer: ");
     for (i = 0; i < (NUMREG - 1); ++i)
     begin
