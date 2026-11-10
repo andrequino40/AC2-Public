@@ -165,10 +165,17 @@ module tb_buffer_circular;
     $display(" ------------------------------------------------");
     $display(" Corner case test ");
     $display(" ------------------------------------------------");
-    push_pop_elem(UNOS);
 
+    $display("Pop en buffer vacio");
+    rstn_low();
+    assert_empty();
+    pop_elem();
+    assert_data(ZEROS);
+    assert_empty();
 
+    // TODO Push y pop despues de pop en buffer vacio"
   endtask
+
   // Main execution flow of the testbench
   initial begin 
     // wavefrom generation
