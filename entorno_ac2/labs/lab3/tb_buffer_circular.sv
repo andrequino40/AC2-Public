@@ -184,6 +184,13 @@ module tb_buffer_circular;
     push_elem(UNOS);
     assert_data(UNOINI);
 
+    $display("Push y pop simultaneos buffer con elementos");
+    rstn_low();
+    push_elem(UNOS);
+    push_pop_elem(UNOINI);
+    assert_data(UNOINI);
+    pop_elem();
+    assert_empty();
   endtask
 
   // Main execution flow of the testbench
