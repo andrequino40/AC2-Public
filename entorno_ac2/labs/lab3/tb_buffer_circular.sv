@@ -54,6 +54,7 @@ module tb_buffer_circular;
     delecion = '0;
     tick_clk();
     insercion = '0;
+    dato_esc = ZEROS;
   endtask
 
   // pop data from the buffer>
