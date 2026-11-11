@@ -8,8 +8,7 @@ module controlador #(
   input logic 					rstn_i, 	// Senyal negada de reset
   input logic 					inicio_i, 	// Senyal de inicio
   output logic		 			fin_o, 		// Senyal de fin
-  output logic [INDEX_SIZE-1:0] id_o, 		// Id de registro de escritura
-  output logic 					we_o, 		// Senyal de permiso de escritura
+xº  output logic 					we_o, 		// Senyal de permiso de escritura
   output logic [INDEX_SIZE-1:0] A_o, 		// Id de registro de lectura A
   output logic [INDEX_SIZE-1:0] B_o 		// Id de registro de lectura B
 );
@@ -51,6 +50,32 @@ logic [INDEX_SIZE-1:0] id_q, proximo_id_d; // contador de id escritura
 // Logica de proximo estado para los contadores
 always_comb begin
   // TODO: Codigo a completar
+// 1) Por defecto los contadores se mantienen
+    proximo_cnt_d = cnt_q;
+    proximo_idA_d = idA_q;
+    proximo_idB_d = idB_q;
+    proximo_id_d  = id_q;
+
+    if (!rstn_i) begin
+      // 2) Reset: primer sumando = registro 1, acumulador = registro 0
+      proximo_cnt_d = 'h0;
+      proximo_idA_d = 'h0;
+      proximo_idB_d = 'h0;
+      proximo_id_d  = 'h0;
+    end else if (estado_q == 1'b0) begin
+      // 3) Reposo: dejar la secuencia precargada para el proximo inicio_i
+      proximo_cnt_d = CNT_CARGA; // 5
+      proximo_idA_d = 'h1;       // puerto A -> primer sumando (se mueve)
+      proximo_idB_d = 'h0;       // puerto B -> acumulador (constante)
+      proximo_id_d  = 'h0;       // escritura -> acumulador
+    end else begin
+      // 4) Operacion: avanzar el sumando mientras queden operaciones
+      if (cnt_q != 'h0) begin
+        proximo_cnt_d = cnt_q - 1'b1;
+        proximo_idA_d = idA_q + 1'b1;   // <-- ahora avanza A
+      end
+      // idB e id se mantienen en 0 durante toda la secuencia
+    end
 end
 
 // Actualizacion de los automatas secundarios
