@@ -50,7 +50,7 @@ logic [INDEX_SIZE-1:0] id_q, proximo_id_d; // contador de id escritura
 // Logica de proximo estado para los contadores
 always_comb begin
   // TODO: Codigo a completar
-// 1) Por defecto los contadores se mantienen
+// Por defecto los contadores se mantienen
     proximo_cnt_d = cnt_q;
     proximo_idA_d = idA_q;
     proximo_idB_d = idB_q;
@@ -63,18 +63,16 @@ always_comb begin
       proximo_idB_d = 'h0;
       proximo_id_d  = 'h0;
     end else if (estado_q == 1'b0) begin
-      // 3) Reposo: dejar la secuencia precargada para el proximo inicio_i
-      proximo_cnt_d = CNT_CARGA; // 5
-      proximo_idA_d = 'h1;       // puerto A -> primer sumando (se mueve)
-      proximo_idB_d = 'h0;       // puerto B -> acumulador (constante)
-      proximo_id_d  = 'h0;       // escritura -> acumulador
+      proximo_cnt_d = '5; 
+      proximo_idA_d = 'h1;  //sumando
+      proximo_idB_d = 'h0;  //sumando accum
+      proximo_id_d  = 'h0;  //accum
     end else begin
-      // 4) Operacion: avanzar el sumando mientras queden operaciones
+      //avanzar el sumando mientras queden operaciones
       if (cnt_q != 'h0) begin
         proximo_cnt_d = cnt_q - 1'b1;
-        proximo_idA_d = idA_q + 1'b1;   // <-- ahora avanza A
+        proximo_idA_d = idA_q + 1'b1;   
       end
-      // idB e id se mantienen en 0 durante toda la secuencia
     end
 end
 
