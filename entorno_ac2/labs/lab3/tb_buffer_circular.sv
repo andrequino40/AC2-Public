@@ -204,7 +204,20 @@ module tb_buffer_circular;
     push_pop_elem(UNOINI);
     assert_data(UNOINI);
     assert_not_empty();
-    // TODO: eliminar exactamente un elemento
+    // TODO: eliminar exactamente un elemento>
+
+
+    $display("Push y pop simultaneos buffer lleno");
+    rstn_low();
+    for (i = 0; i < (NUMREG); ++i)
+    begin
+      push_elem(UNOINI+i);
+    end
+    assert_full();
+    push_pop_elem(UNOS);
+    assert_not_full();
+    assert_data(UNOINI+1);
+
   endtask
 
   // Main execution flow of the testbench
