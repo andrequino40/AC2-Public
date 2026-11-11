@@ -189,14 +189,15 @@ module tb_buffer_circular;
     assert_data(UNOINI);
     // TODO Eliminar exactamente NUMREG elementos
     
-    $display("Push y pop simultaneos buffer con elementos");
+    $display("Push y pop simultaneos buffer medio lleno");
     // Pop aceptado, push aceptado, la cabeza se actualiza a la posición del siguiente elemento (recien añadido)
     rstn_low();
-    push_elem(UNOS);
-    push_pop_elem(UNOINI);
-    assert_data(UNOINI);
-    pop_elem();
-    assert_empty();
+    for (i = 0; i < (NUMREG/2); ++i)
+    begin
+      push_elem(UNOINI+i);
+    end
+    push_pop_elem(UNOINI+i);
+    assert_data(UNOINI+1);
 
     $display("Push y pop simultaneos buffer sin elementos");
     // Pop rechazado, push aceptado
