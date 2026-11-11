@@ -204,8 +204,8 @@ module tb_buffer_circular;
     $display("Push y pop simultaneos buffer sin elementos");
     // Pop rechazado, push aceptado
     rstn_low();
-    push_pop_elem(UNOINI);
-    assert_data(UNOINI);
+    push_pop_elem(UNOS);
+    assert_data(UNOS);
     assert_not_empty();
     // TODO: eliminar exactamente un elemento>
 
