@@ -21,7 +21,7 @@ module CaminoDatos #(
   controlador #(
     .WIDTH  (WIDTH),
     .NUMREG (NUMREG)
-  ) u_controlador (
+  ) con (
     .clk_i    (clk_i),
     .rstn_i   (rstn_i),
     .inicio_i (inicio_i),
@@ -35,7 +35,7 @@ module CaminoDatos #(
   bancoRegistros #(
     .WIDTH (WIDTH),
     .NUM   (NUMREG)
-  ) u_banco (
+  ) banco (
     .clk_i  (clk_i),
     .rstn_i (rstn_i),
     .A_i    (A_ctrl),
@@ -49,7 +49,7 @@ module CaminoDatos #(
 
   sumador #(
     .WIDTH (WIDTH)
-  ) u_sumador (
+  ) sum (
     .x_i (regA),
     .y_i (regB),
     .s_o (suma)
