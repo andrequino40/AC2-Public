@@ -212,14 +212,14 @@ module tb_buffer_circular;
 
     $display("Push y pop simultaneos buffer lleno");
     rstn_low();
-    for (i = 0; i < (NUMREG); ++i)
+    for (i = 1; i <= (NUMREG); ++i)
     begin
-      push_elem(UNOINI+i);
+      push_elem(i);
     end
     assert_full();
     push_pop_elem(UNOS);
     assert_not_full();
-    assert_data(UNOINI+1);
+    assert_data(2);
 
   endtask
 
