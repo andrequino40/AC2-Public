@@ -115,7 +115,7 @@ module tb_buffer_circular;
   );
     assert(dato_lec === expected_data)
     $display("(%0d) Dato es el esperado: 0x%h ",$time, expected_data);             
-    else $error("ERROR!(%0d) Dato no es el esperado. Leido: 0x%h, esperado 0x%h \n",$time, dato_lec, expected_data);
+    else $error("ERROR!(%0d) Dato no es el esperado. \n Leido: 0x%h, esperado 0x%h \n",$time, dato_lec, expected_data);
   endtask
 
   // -------------------------------------
