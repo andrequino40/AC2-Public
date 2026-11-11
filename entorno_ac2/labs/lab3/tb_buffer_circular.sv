@@ -194,12 +194,12 @@ module tb_buffer_circular;
     $display("Push y pop simultaneos buffer medio lleno");
     // Pop aceptado, push aceptado, la cabeza se actualiza a la posición del siguiente elemento (recien añadido)
     rstn_low();
-    for (i = 0; i < (NUMREG/2); ++i)
+    for (i = 1; i<= (NUMREG/2); ++i)
     begin
-      push_elem(UNOINI+i);
+      push_elem(i);
     end
-    push_pop_elem(UNOINI+i);
-    assert_data(UNOINI+1);
+    push_pop_elem(i);
+    assert_data(2);
 
     $display("Push y pop simultaneos buffer sin elementos");
     // Pop rechazado, push aceptado
