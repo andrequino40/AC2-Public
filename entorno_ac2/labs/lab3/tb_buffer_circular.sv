@@ -128,33 +128,35 @@ module tb_buffer_circular;
     $display(" Basic test ");
     $display(" ------------------------------------------------");
 
-    rstn_low(); 
-    assert_empty();
-
-    $display("Push y read: ");
-    push_elem(UNOS);
-    assert_not_empty();
-    assert_not_full();
-    assert_data(UNOS);
-
-    $display("Pop y read: ");
-    pop_elem();
-    assert_data(ZEROS);
-    assert_empty();
-
     rstn_low();
     $display("Loop llena buffer: ");
-    for (i = 0; i < (NUMREG - 1); ++i)
-    begin
-    $display("- It %0d: ", i);
-      push_elem(i);
-      assert_not_empty();
-      assert_not_full();
+    for (i = 1; i < NUMREG; ++i) begin
+      $display("-Llena it %0d: ", i);
+        push_elem(i);
+        assert_not_empty();
+        assert_not_full();
     end
 
-    $display("- It %0d: ", i);
+    //Ultima iteración, mira lleno
+    $display("-Llena it %0d: ", i);
     push_elem(i);
     assert_full();
+
+    $display("Loop vacia buffer: ");
+    for (i = 1; i < NUMREG; ++i) begin
+      $display("-Vacia it %0d: ", i);
+        assert_data(i);
+        pop_elem();
+        assert_not_empty();
+        assert_not_full();
+    end
+
+    //Ultima iteración, mira vacio
+    $display("-Vacia it %0d: ", i);
+    assert_data(i);
+    pop_elem();
+    assert_empty();
+    assert_data(ZEROS);
 
   endtask
 
