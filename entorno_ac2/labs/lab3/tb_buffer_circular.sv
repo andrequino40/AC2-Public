@@ -182,13 +182,13 @@ module tb_buffer_circular;
     $display("Push en buffer lleno");
     // No ocurre el push, el dato de la cabeza es el que era originalmente en el primer push
     rstn_low();
-    for (i = 0; i < (NUMREG); ++i)
+    for (i = 1; i <= (NUMREG); ++i)
     begin
-      push_elem(UNOINI+i);
+      push_elem(i);
     end
     assert_full();
     push_elem(UNOS);
-    assert_data(UNOINI);
+    assert_data(1);
     // TODO Eliminar exactamente NUMREG elementos
     
     $display("Push y pop simultaneos buffer medio lleno");
