@@ -8,9 +8,10 @@ module controlador #(
   input logic 					rstn_i, 	// Senyal negada de reset
   input logic 					inicio_i, 	// Senyal de inicio
   output logic		 			fin_o, 		// Senyal de fin
-xº  output logic 					we_o, 		// Senyal de permiso de escritura
+  output logic 					we_o, 		// Senyal de permiso de escritura
   output logic [INDEX_SIZE-1:0] A_o, 		// Id de registro de lectura A
-  output logic [INDEX_SIZE-1:0] B_o 		// Id de registro de lectura B
+  output logic [INDEX_SIZE-1:0] B_o,		// Id de registro de lectura B
+  output logic [INDEX_SIZE-1:0] id_o 		// Id de registro de lectura B
 );
 
 // Instanciamos el estado del automata
@@ -49,7 +50,6 @@ logic [INDEX_SIZE-1:0] id_q, proximo_id_d; // contador de id escritura
 
 // Logica de proximo estado para los contadores
 always_comb begin
-  // TODO: Codigo a completar
 // Por defecto los contadores se mantienen
     proximo_cnt_d = cnt_q;
     proximo_idA_d = idA_q;
@@ -63,7 +63,7 @@ always_comb begin
       proximo_idB_d = 'h0;
       proximo_id_d  = 'h0;
     end else if (estado_q == 1'b0) begin
-      proximo_cnt_d = '5; 
+      proximo_cnt_d = 'h5; 
       proximo_idA_d = 'h1;  //sumando
       proximo_idB_d = 'h0;  //sumando accum
       proximo_id_d  = 'h0;  //accum
