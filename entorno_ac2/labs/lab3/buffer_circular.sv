@@ -21,8 +21,7 @@ logic permiso_insercion, permiso_delecion;
 logic [INDEX_SIZE:0] num_q;
 
 // Logica de insercion
-assign permiso_insercion = (num_q < NUM ) & (insercion_i); // Codigo a completar
-// L´ogica de delecion
+assign permiso_insercion = ((num_q < NUM) | delecion_i) & insercion_i; // Codigo a completar: Fet// L´ogica de delecion
 assign permiso_delecion = (num_q > 0 ) & (delecion_i); // Codigo a completar
 // Logica de Lectura. Solo lee si hay un dato
 assign dato_o = (vacia_o) ? 'h0 : registers_q[cabeza_q]; // Codigo a completar

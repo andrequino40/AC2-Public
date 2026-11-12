@@ -213,14 +213,31 @@ module tb_buffer_circular;
 
     $display("Push y pop simultaneos buffer lleno");
     rstn_low();
-    for (i = 1; i <= (NUMREG); ++i)
-    begin
+
+    //Omplim el buffer fins a la capacitat màxima (0 a NUMREG-1)
+    for (int i = 1; i <= NUMREG; ++i) begin
       push_elem(i);
     end
-    assert_full();
+
+    //Executem push_pop simultani quan està ple (Surt el 0, entra 0xAAAA_AAAA)
     push_pop_elem(UNOS);
-    assert_not_full();
-    assert_data(2);
+
+    //Comprovem l'estat immediat després del push_pop
+    assert_full();           // Ha de continuar ple (NUMREG elements)
+
+    //Comprovem i extraiem els elements originals restants (de l'1 al 15)
+    for (int i = 2; i <= NUMREG; ++i) begin
+      assert_data(i);        // Verifiquem que la dada de la sortida és 'i'
+      pop_elem();            // Extraiem l'element
+    end
+
+    //Verifiquem i extraiem l'últim element (el 0xAAAA_AAAA que va entrar al push_pop)
+    assert_data(UNOS);
+    pop_elem();
+
+    //Ara sí, la cua ha de quedar completament buida
+    assert_empty();
+
 
   endtask
 
