@@ -12,10 +12,7 @@ module tb_buffer_circular;
   logic [WIDTH-1:0] dato_esc, dato_lec;
   integer i;
 
-/*   initial begin
-    // Initial state of the signals
-    // TODO: ...
-  end */
+
 
   // Instance of the full_adder under test
   BufferCircular #(
@@ -163,7 +160,6 @@ module tb_buffer_circular;
 
   // Tests for corner cases
 
-  // TODO:  Inserción y eliminación simultaneas, eliminar buffer vacio, escribir buffer lleno
   task corner_case_testing(); 
 
     $display(" ------------------------------------------------");
@@ -178,7 +174,6 @@ module tb_buffer_circular;
     assert_data(ZEROS);
     assert_empty();
 
-    // TODO Push y pop despues de pop en buffer vacio"
 
     $display("Push en buffer lleno");
     // No ocurre el push, el dato de la cabeza es el que era originalmente en el primer push
@@ -190,10 +185,8 @@ module tb_buffer_circular;
     assert_full();
     push_elem(UNOS);
     assert_data(1);
-    // TODO Eliminar exactamente NUMREG elementos
     
     $display("Push y pop simultaneos buffer medio lleno");
-    // Pop aceptado, push aceptado, la cabeza se actualiza a la posición del siguiente elemento (recien añadido)
     rstn_low();
     for (i = 1; i<= (NUMREG/2); ++i)
     begin
@@ -203,39 +196,31 @@ module tb_buffer_circular;
     assert_data(2);
 
     $display("Push y pop simultaneos buffer sin elementos");
-    // Pop rechazado, push aceptado
     rstn_low();
     push_pop_elem(UNOS);
     assert_data(UNOS);
     assert_not_empty();
-    // TODO: eliminar exactamente un elemento>
 
 
     $display("Push y pop simultaneos buffer lleno");
     rstn_low();
 
-    //Omplim el buffer fins a la capacitat màxima (0 a NUMREG-1)
     for (int i = 1; i <= NUMREG; ++i) begin
       push_elem(i);
     end
 
-    //Executem push_pop simultani quan està ple (Surt el 0, entra 0xAAAA_AAAA)
     push_pop_elem(UNOS);
 
-    //Comprovem l'estat immediat després del push_pop
-    assert_full();           // Ha de continuar ple (NUMREG elements)
+    assert_full();           
 
-    //Comprovem i extraiem els elements originals restants (de l'1 al 15)
     for (int i = 2; i <= NUMREG; ++i) begin
-      assert_data(i);        // Verifiquem que la dada de la sortida és 'i'
-      pop_elem();            // Extraiem l'element
+      assert_data(i);        
+      pop_elem();            
     end
 
-    //Verifiquem i extraiem l'últim element (el 0xAAAA_AAAA que va entrar al push_pop)
     assert_data(UNOS);
     pop_elem();
 
-    //Ara sí, la cua ha de quedar completament buida
     assert_empty();
 
 
